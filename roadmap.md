@@ -1,4 +1,6 @@
 # Portfolio
+- [x] Align section headings, content widths, and card spacing across screen sizes.
+- [x] Replace all three project graphics with coordinated Frutiger Aero illustrations and verify them.
 - [x] Remove the slogan banner beneath the introduction.
 - [x] Add and verify subtle scroll reveals and fades, including reduced-motion and mobile checks.
 - [x] Create an electric, minimal portfolio with introduction, selected projects, skills, education, and contact sections.

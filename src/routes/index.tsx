@@ -26,6 +26,7 @@ const projects = [
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [artworkPaused, setArtworkPaused] = useState(false);
   const [dialog, setDialog] = useState<{ title: string; content: string } | null>(null);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
@@ -95,11 +96,14 @@ function Portfolio() {
             <div className="hero-actions"><a href="#projects" className="button-primary">Explore my work <ArrowUpRight size={18} /></a><a className="button-text" href={resumeUrl} download="Janhavi_Resume.pdf">View résumé <ArrowUpRight size={17} /></a></div>
             <div className="hero-note"><span className="mini-line" /> A fresh perspective. A builder’s mindset.</div>
           </div>
-          <div className="hero-art" aria-hidden="true">
+          <div className={`hero-art${artworkPaused ? " artwork-paused" : ""}`}>
+            <div className="art-scene" aria-hidden="true">
             <div className="art-grid" /><span className="art-cross cross-one">+</span><span className="art-cross cross-two">+</span>
             <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="electric-sphere"><div className="sphere-core" /></div>
             <div className="code-float"><Braces size={25} /></div><div className="spark-float"><Sparkles size={23} /></div>
             <div className="art-caption"><span /> IDEAS → SOMETHING REAL</div><span className="art-coordinate">01 / IN THE MAKING</span>
+            </div>
+            <button className="art-motion-toggle" aria-label={artworkPaused ? "Resume artwork animation" : "Pause artwork animation"} onClick={() => setArtworkPaused(paused => !paused)}>{artworkPaused ? "Resume motion" : "Pause motion"}</button>
           </div>
           <a href="#about" className="scroll-cue"><ArrowDown size={15} /> SCROLL TO EXPLORE</a>
           <span className="hero-side-note">BUILT WITH INTENTION, ALWAYS.</span>

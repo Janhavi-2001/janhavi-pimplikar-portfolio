@@ -316,6 +316,17 @@ h1 > span { color: var(--electric); }
 .research-metric > span { font-size: 10px; letter-spacing: .7px; }
 
 /* One-time, staggered reveals; content stays visible without JavaScript. */
+.art-scene { position: absolute; inset: 0; }
+.art-motion-toggle { position: absolute; bottom: 0; left: 50%; translate: -50% 0; border: 1px solid var(--border); border-radius: 20px; background: var(--background); color: var(--muted-foreground); font-size: 12px; padding: 5px 12px; z-index: 3; }
+@keyframes artwork-orbit { to { rotate: 360deg; } }
+@keyframes artwork-float {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  50% { translate: 5px -14px; rotate: 4deg; }
+}
+@keyframes artwork-breathe {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
 @keyframes portfolio-reveal {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
@@ -325,6 +336,12 @@ h1 > span { color: var(--electric); }
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .orbit-one { animation: artwork-orbit 28s linear infinite; }
+  .orbit-two { animation: artwork-orbit 36s linear infinite reverse; }
+  .code-float { animation: artwork-float 6s ease-in-out infinite; }
+  .spark-float { animation: artwork-float 7s ease-in-out -3s infinite reverse; }
+  .electric-sphere { animation: artwork-breathe 8s ease-in-out infinite; }
+  .artwork-paused .art-scene * { animation-play-state: paused; }
   .reveal-pending { opacity: 0; transform: translateY(24px); }
   .reveal-visible { animation: portfolio-reveal 650ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
   .reveal-pending:focus-within { opacity: 1; transform: none; }
@@ -335,6 +352,7 @@ h1 > span { color: var(--electric); }
   .button-primary:hover svg, .project-visual:hover .project-open svg, .contact-arrow:hover svg { transform: translate(2px, -2px); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .art-motion-toggle { display: none; }
   .reveal-pending, .reveal-visible { opacity: 1; transform: none; animation: none; }
 }
 

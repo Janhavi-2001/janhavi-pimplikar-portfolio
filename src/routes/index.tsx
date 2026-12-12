@@ -1,23 +1,93 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, ArrowDown, ArrowRight, Github, Linkedin, X, Menu, Code2, Braces, Layers, Sparkles, Terminal, GraduationCap, Mail } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({ meta: [
+    { title: "Janhavi Pimplikar — Software Engineer" },
+    { name: "description", content: "Recent software engineering graduate. Exploring thoughtful software, creative solutions, and new opportunities." },
+    { property: "og:title", content: "Janhavi Pimplikar — Software Engineer" },
+    { property: "og:description", content: "A little curiosity. A lot of code. Explore Janhavi's software engineering portfolio." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: Portfolio,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const resumeUrl = "/__l5e/assets-v1/59589a17-b993-4e62-971d-69a3ac43f81a/Janhavi_Resume.pdf";
+const projects = [
+  { name: "MergeIt", kind: "AI · DEVELOPER TOOL", description: "Helping developers resolve merge conflicts with AI. Co-engineered with a team of four, achieving 84% task completion across 50 evaluated resolutions.", tags: ["Preact", "FastAPI", "LLM APIs", "Prompt Engineering"], theme: "flow", number: "01", detail: "Co-engineered an AI-based merge conflict resolution system in a team of four using Preact, FastAPI, LLM APIs, and prompt engineering. Achieved an 84% task completion rate across 50 evaluated AI resolutions.", metric: "84%", caption: "TASK COMPLETION", graphic: "merge" },
+  { name: "FoodPriceNet", kind: "SEMANTIC WEB · PUBLISHED RESEARCH", description: "Connecting the dots behind food inflation. Led a five-member team to model price dynamics across 10+ food categories with a semantic knowledge graph.", tags: ["React.js", "Flask", "Apache Jena Fuseki", "SPARQL"], theme: "commit", number: "02", detail: "Led a five-member team to build a semantic knowledge graph modeling price inflation dynamics across more than 10 food categories. Built with React.js, Flask, Apache Jena Fuseki, and SPARQL. Presented at the Semantic Data Integration Workshop (SDI 2026), with results published in IEEE Xplore.", metric: "10+", caption: "FOOD CATEGORIES", graphic: "graph" },
+  { name: "Driver Attention AI", kind: "COMPUTER VISION · PUBLISHED RESEARCH", description: "Recognizing distracted driving through deep learning. Collaborated in a team of four to achieve 95% testing accuracy on a custom image dataset.", tags: ["Python", "TensorFlow", "Keras"], theme: "mindful", number: "03", detail: "Inattentive Driver Identification Smart System: collaborated with a team of four to classify distracted driving behaviors in a custom image dataset, achieving 95% testing accuracy using Python, TensorFlow, and Keras. Results published in Lecture Notes in Networks and Systems (LNNS), Springer, Singapore.", metric: "95%", caption: "TESTING ACCURACY", graphic: "vision" },
+];
+
+function Portfolio() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dialog, setDialog] = useState<{ title: string; content: string } | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); }, []);
+  useEffect(() => {
+    if (!dialog) return;
+    function close(event: KeyboardEvent) { if (event.key === "Escape") setDialog(null); }
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [dialog]);
+  const contact = () => { window.location.href = "mailto:jpimplikar26@gmail.com"; };
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="portfolio" data-hydrated={hydrated ? "true" : "false"}>
+      <header className="site-header">
+        <a className="wordmark" href="#home" aria-label="Janhavi home">jp<span>.</span></a>
+        <nav aria-label="Main navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>
+          {[ ["About", "about"], ["Projects", "projects"], ["Skills", "skills"] ].map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
+          <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Let’s talk <ArrowUpRight size={15} /></a>
+        </nav>
+        <button className="menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      </header>
+      <main>
+        <section className="hero section-wrap" id="home">
+          <div className="hero-copy">
+            <div className="availability"><span /> OPEN TO SOFTWARE ENGINEERING ROLES</div>
+            <p className="hero-intro">Hey, I’m Janhavi <span className="wave">✳</span></p>
+            <h1>Curiosity.<br />Code.<br /><span>A little spark.</span></h1>
+            <p className="hero-description">A recent software engineering graduate turning<br className="desktop-break" /> thoughtful ideas into purposeful digital experiences.</p>
+            <div className="hero-actions"><a href="#projects" className="button-primary">Explore my work <ArrowUpRight size={18} /></a><a className="button-text" href={resumeUrl} download="Janhavi_Resume.pdf">View résumé <ArrowUpRight size={17} /></a></div>
+            <div className="hero-note"><span className="mini-line" /> A fresh perspective. A builder’s mindset.</div>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="art-grid" /><span className="art-cross cross-one">+</span><span className="art-cross cross-two">+</span>
+            <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="electric-sphere"><div className="sphere-core" /></div>
+            <div className="code-float"><Braces size={25} /></div><div className="spark-float"><Sparkles size={23} /></div>
+            <div className="art-caption"><span /> IDEAS → SOMETHING REAL</div><span className="art-coordinate">01 / IN THE MAKING</span>
+          </div>
+          <a href="#about" className="scroll-cue"><ArrowDown size={15} /> SCROLL TO EXPLORE</a>
+          <span className="hero-side-note">BUILT WITH INTENTION, ALWAYS.</span>
+        </section>
+        <div className="ticker" aria-hidden="true"><span>THINK IT</span><span className="ticker-star">✳</span><span>BUILD IT</span><span className="ticker-star">✳</span><span>MAKE IT MATTER</span><span className="ticker-star">✳</span><span>STAY CURIOUS</span><span className="ticker-star">✳</span><span>THINK IT</span><span className="ticker-star">✳</span></div>
+        <section id="about" className="about section-wrap">
+          <div className="section-label"><span>01 / ABOUT ME</span><span className="tiny-star">✳</span></div>
+          <div className="about-content"><h2>More than code.<br /><span>A mind that connects dots.</span></h2><div className="about-description"><p>I’m Janhavi Pimplikar, a software engineering graduate from Arizona State University, based in Tempe, Arizona. I turn curiosity into software that makes a difference.</p><p>From customer-facing features at Thryv to AI-powered developer tools and published research, I enjoy connecting clean engineering with real-world problems. I’m ready for my next chapter in software engineering.</p><div className="about-chips"><span><Code2 size={15} /> Builder at heart</span><span><Sparkles size={15} /> Always learning</span></div></div></div>
+        </section>
+        <section id="projects" className="projects section-wrap">
+          <div className="section-label">02 / SELECTED WORK</div>
+          <div className="section-heading"><h2>Ideas, brought to life<span className="accent-dot">.</span></h2><span>A few things I’ve been exploring <ArrowDown size={15} /></span></div>
+          <p className="sample-note">AI-powered tools, knowledge graphs, and computer vision.</p>
+          <div className="project-grid">{projects.map(project => <article className="project-card" key={project.name}>
+            <button className={`project-visual ${project.theme}`} aria-label={`Explore ${project.name}`} onClick={() => setDialog({ title: project.name, content: project.detail })}>
+              <span className="project-number">{project.number}</span><span className="project-open"><ArrowUpRight size={19} /></span>
+              <div className={`research-art ${project.graphic}`}>
+                {project.graphic === "merge" ? <><div className="merge-branch"><span>main</span><i /><span>feature</span></div><div className="merge-code"><span>− conflicting changes</span><b>+ a clearer way forward</b><div><Sparkles size={15} /> AI-assisted resolution</div></div></> : project.graphic === "graph" ? <div className="knowledge-network"><span className="network-center">FoodPriceNet</span><span className="node node-a">Grains</span><span className="node node-b">Dairy</span><span className="node node-c">Prices</span><span className="node node-d">Inflation</span><i className="edge edge-a" /><i className="edge edge-b" /><i className="edge edge-c" /><i className="edge edge-d" /></div> : <div className="vision-frame"><div className="vision-person"><span /><i /></div><div className="vision-target" /><span className="vision-label">ATTENTION CLASSIFIER</span><div className="vision-scan" /></div>}
+                <div className="research-metric"><strong>{project.metric}</strong><span>{project.caption}</span></div>
+              </div>
+            </button>
+            <div className="project-meta">{project.kind}</div><div className="project-title-row"><h3>{project.name}</h3><button aria-label={`Read about ${project.name}`} onClick={() => setDialog({ title: project.name, content: project.detail })}><ArrowUpRight size={20} /></button></div><p>{project.description}</p><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+          </article>)}</div>
+        </section>
+        <section id="skills" className="skills section-wrap"><div className="section-label">03 / MY TOOLKIT</div><div className="section-heading"><h2>The tools behind the ideas<span className="accent-dot">.</span></h2><span>Learning never stops.</span></div><p className="sample-note">Built through coursework, internships, and hands-on research.</p><div className="skills-grid">{[{icon: Braces, title: "Languages", items: "Java · Python · JavaScript · SQL"}, {icon: Layers, title: "Frontend", items: "React.js · Vue.js · Bootstrap · Laravel"}, {icon: Terminal, title: "Backend & data", items: "FastAPI · Flask · PostgreSQL · MySQL"}, {icon: Code2, title: "Tools & practices", items: "Git · Docker · Kubernetes · CI/CD · Agile"}].map(item => <div className="skill-item" key={item.title}><item.icon size={22} /><h3>{item.title}</h3><p>{item.items}</p></div>)}</div></section>
+        <section className="experience section-wrap"><div className="section-label">04 / REAL-WORLD EXPERIENCE</div><div className="section-heading"><h2>Learning by shipping<span className="accent-dot">.</span></h2></div><div className="experience-grid"><article><span className="experience-date">MAY 2026 — AUG 2026 · TEMPE, AZ</span><h3>Thryv Inc.</h3><span className="experience-role">Technology Intern</span><p>Migrated GraphQL integrations to reusable Vue.js composables across 15+ files. Expanded Nylas-powered messaging, shipped enhancements across 8+ application areas, and supported email disconnection across 5+ providers.</p></article><article><span className="experience-date">NOV 2023 — AUG 2024 · PUNE, INDIA</span><h3>Fair Share IT Services</h3><span className="experience-role">Software Development Intern</span><p>Built a holiday management portal with Laravel and MySQL, developed 4+ responsive interfaces with Bootstrap, and contributed to a 28% increase in organic search visibility through technical improvements.</p></article></div></section><section className="education section-wrap"><div className="section-label">05 / THE FOUNDATION</div><div className="education-row"><div><GraduationCap size={28} /><h2>A strong foundation.<br /><span>An open-ended future.</span></h2></div><div className="education-details"><h3>M.S. Software Engineering</h3><p>Arizona State University · Jan 2025 – Dec 2026 · GPA 3.52</p><h3 className="second-degree">Bachelor’s in Computer Engineering</h3><p>University of Pune · Aug 2019 – Jul 2023</p><span>Instructional Assistant & Course Grader · ASU</span></div></div></section>
+        <section id="contact" className="contact section-wrap"><div className="section-label">06 / WHAT’S NEXT?</div><div className="contact-heading"><h2>Great things start<br />with a <span>hello.</span><span className="contact-spark">✳</span></h2><button className="contact-arrow" aria-label="Get in touch" onClick={contact}><ArrowUpRight size={43} /></button></div><div className="contact-bottom"><p>Have an opportunity, an idea, or just want to say hi?<br />I’d love to hear from you.</p><a className="button-primary" href="mailto:jpimplikar26@gmail.com">Let’s connect <Mail size={17} /></a></div></section>
+      </main>
+      <footer className="site-footer"><div><a className="wordmark" href="#home" aria-label="Back to top">jp<span>.</span></a><span>© {new Date().getFullYear()} Janhavi Pimplikar</span></div><span className="footer-note">A little curiosity. A lot of code.</span><div className="socials"><a href="mailto:jpimplikar26@gmail.com" aria-label="Email Janhavi"><Mail size={19} /></a><a href="https://www.linkedin.com/in/janhavi-pimplikar/" target="_blank" rel="noreferrer" aria-label="Janhavi on LinkedIn"><Linkedin size={19} /></a><a href="#home" aria-label="Scroll to top"><ArrowUpRight size={20} /></a></div></footer>
+      {dialog && <div className="dialog-backdrop" onClick={() => setDialog(null)}><section className="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" onClick={e => e.stopPropagation()}><button autoFocus className="dialog-close" aria-label="Close dialog" onClick={() => setDialog(null)} onKeyDown={e => { if(e.key === "Tab") { e.preventDefault(); e.currentTarget.focus(); } }}><X size={22} /></button><span className="dialog-spark">✳</span><h2 id="dialog-title">{dialog.title}</h2><p>{dialog.content}</p></section></div>}
     </div>
   );
 }

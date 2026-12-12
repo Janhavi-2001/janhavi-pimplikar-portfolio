@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the single-page portfolio and its section anchors in `src/routes/index.tsx`; they provide a continuous editorial experience.
+- Define portfolio colors and typography as semantic tokens in `src/styles.css`; this keeps the electric visual system consistent.
+- Mark unverified project and skills content as illustrative, and do not invent personal contact links or résumé files; the owner must supply them.

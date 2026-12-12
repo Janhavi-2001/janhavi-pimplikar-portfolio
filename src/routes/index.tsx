@@ -27,6 +27,45 @@ function Portfolio() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
   useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(
+      ".portfolio .hero-copy > *, .portfolio .hero-art, .portfolio .section-label, .portfolio .about-content h2, .portfolio .about-description, .portfolio .section-heading, .portfolio .sample-note, .portfolio .project-card, .portfolio .skill-item, .portfolio .experience-grid article, .portfolio .education-row, .portfolio .contact-heading, .portfolio .contact-bottom"
+    ));
+    let observer: IntersectionObserver | undefined;
+    function clearMotion() {
+      observer?.disconnect();
+      targets.forEach(target => {
+        target.classList.remove("reveal-pending", "reveal-visible");
+        target.style.removeProperty("--reveal-delay");
+      });
+    }
+    function startMotion() {
+      clearMotion();
+      if (preference.matches || !("IntersectionObserver" in window)) return;
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove("reveal-pending");
+          entry.target.classList.add("reveal-visible");
+          observer?.unobserve(entry.target);
+        });
+      }, { threshold: 0.08 });
+      targets.forEach((target, index) => {
+        target.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
+        if (target.getBoundingClientRect().top >= window.innerHeight) {
+          target.classList.add("reveal-pending");
+        }
+        observer?.observe(target);
+      });
+    }
+    startMotion();
+    preference.addEventListener("change", startMotion);
+    return () => {
+      preference.removeEventListener("change", startMotion);
+      clearMotion();
+    };
+  }, []);
+  useEffect(() => {
     if (!dialog) return;
     function close(event: KeyboardEvent) { if (event.key === "Escape") setDialog(null); }
     document.addEventListener("keydown", close);
@@ -62,7 +101,6 @@ function Portfolio() {
           <a href="#about" className="scroll-cue"><ArrowDown size={15} /> SCROLL TO EXPLORE</a>
           <span className="hero-side-note">BUILT WITH INTENTION, ALWAYS.</span>
         </section>
-        <div className="ticker" aria-hidden="true"><span>THINK IT</span><span className="ticker-star">✳</span><span>BUILD IT</span><span className="ticker-star">✳</span><span>MAKE IT MATTER</span><span className="ticker-star">✳</span><span>STAY CURIOUS</span><span className="ticker-star">✳</span><span>THINK IT</span><span className="ticker-star">✳</span></div>
         <section id="about" className="about section-wrap">
           <div className="section-label"><span>01 / ABOUT ME</span><span className="tiny-star">✳</span></div>
           <div className="about-content"><h2>More than code.<br /><span>A mind that connects dots.</span></h2><div className="about-description"><p>I’m Janhavi Pimplikar, a software engineering graduate from Arizona State University, based in Tempe, Arizona. I turn curiosity into software that makes a difference.</p><p>From customer-facing features at Thryv to AI-powered developer tools and published research, I enjoy connecting clean engineering with real-world problems. I’m ready for my next chapter in software engineering.</p><div className="about-chips"><span><Code2 size={15} /> Builder at heart</span><span><Sparkles size={15} /> Always learning</span></div></div></div>

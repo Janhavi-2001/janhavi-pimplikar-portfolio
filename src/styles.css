@@ -255,7 +255,6 @@ h1 > span { color: var(--electric); }
 .art-caption { position: absolute; bottom: 37px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; white-space: nowrap; background: var(--background); border: 1px solid var(--border); padding: 9px 12px; border-radius: 4px; font-family: monospace; font-size: 12px; letter-spacing: 1px; }.art-caption span { width: 5px; height: 5px; border-radius: 50%; background: var(--electric); }
 .art-coordinate { position: absolute; right: 35px; top: 33px; font-family: monospace; font-size: 12px; color: var(--muted-foreground); letter-spacing: 1px; }
 .scroll-cue { position: absolute; bottom: 27px; font-size: 12px; letter-spacing: 1.7px; display: flex; gap: 10px; align-items: center; color: var(--muted-foreground); }.hero-side-note { position: absolute; right: 0; bottom: 30px; font-family: monospace; font-size: 12px; letter-spacing: 1.5px; color: var(--muted-foreground); }
-.ticker { height: 63px; display: flex; justify-content: space-around; align-items: center; gap: 35px; overflow: hidden; white-space: nowrap; border-block: 1px solid var(--border); font-family: var(--font-display); font-size: 16px; font-weight: 500; letter-spacing: 2px; background: color-mix(in oklch, var(--electric-soft) 30%, var(--background)); }.ticker-star { font-size: 28px; color: var(--electric); }
 .section-label { font-family: monospace; font-size: 12px; letter-spacing: 1.6px; color: var(--muted-foreground); display: flex; align-items: center; gap: 70px; }.tiny-star { color: var(--electric); font-size: 24px; }
 .about { padding: 63px 0 66px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 220px 1fr; }.about .section-label { align-self: start; }
 .about-content h2 { font-size: 36px; line-height: 1.23; letter-spacing: -1.5px; font-weight: 500; margin: 0 0 25px; }h2 span:not(.accent-dot):not(.contact-spark) { color: var(--muted-foreground); }.about-description { display: grid; grid-template-columns: 1fr 1fr; column-gap: 35px; }.about-description p { font-size: 16px; color: var(--muted-foreground); line-height: 1.9; margin: 0; }.about-chips { grid-column: 1/-1; display: flex; gap: 12px; margin-top: 21px; }.about-chips span { display: flex; align-items: center; gap: 7px; font-size: 13px; border: 1px solid var(--border); padding: 7px 10px; border-radius: 4px; }.about-chips svg { color: var(--electric); }
@@ -315,6 +314,29 @@ h1 > span { color: var(--electric); }
 .project-visual { height: 300px; }
 .research-metric { align-items: baseline; }
 .research-metric > span { font-size: 10px; letter-spacing: .7px; }
+
+/* One-time, staggered reveals; content stays visible without JavaScript. */
+@keyframes portfolio-reveal {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes portfolio-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending { opacity: 0; transform: translateY(24px); }
+  .reveal-visible { animation: portfolio-reveal 650ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
+  .reveal-pending:focus-within { opacity: 1; transform: none; }
+  .hero-art.reveal-visible { animation-name: portfolio-fade; animation-duration: 950ms; }
+  .dialog-backdrop { animation: portfolio-fade 180ms ease-out both; }
+  .detail-dialog { animation: portfolio-reveal 300ms cubic-bezier(.22, 1, .36, 1) both; }
+  .button-primary svg, .project-open svg, .contact-arrow svg { transition: transform 250ms ease; }
+  .button-primary:hover svg, .project-visual:hover .project-open svg, .contact-arrow:hover svg { transform: translate(2px, -2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending, .reveal-visible { opacity: 1; transform: none; animation: none; }
+}
 
 /* A larger, bolder reading scale across the portfolio. */
 body { font-size: 18px; }

@@ -33,3 +33,4 @@ use the editor.
 - Keep the single-page portfolio and its section anchors in `src/routes/index.tsx`; they provide a continuous editorial experience.
 - Define portfolio colors and typography as semantic tokens in `src/styles.css`; this keeps the electric visual system consistent.
 - Mark unverified project and skills content as illustrative, and do not invent personal contact links or résumé files; the owner must supply them.
+- Keep portfolio reveals one-time and IntersectionObserver-driven inside a client effect, with visible no-JavaScript content and reduced-motion support, so motion never blocks reading.

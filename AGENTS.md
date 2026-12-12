@@ -35,3 +35,4 @@ use the editor.
 - Mark unverified project and skills content as illustrative, and do not invent personal contact links or résumé files; the owner must supply them.
 - Keep portfolio reveals one-time and IntersectionObserver-driven inside a client effect, with visible no-JavaScript content and reduced-motion support, so motion never blocks reading.
 - Use one shared content width and section rhythm; project artwork uses CDN asset pointers and reserved image proportions to avoid alignment shifts while loading.
+- Keep the opening text and artwork side by side above the mobile breakpoint, with shrinkable grid columns and scaled orbits, so tablet layouts do not stack or overflow.

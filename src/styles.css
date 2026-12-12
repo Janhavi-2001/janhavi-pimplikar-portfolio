@@ -466,13 +466,19 @@ h1 { font-size: clamp(52px, 5.8vw, 74px); font-weight: 700; line-height: 1.08; l
 .contact-arrow { flex-shrink: 0; }
 @media (max-width: 1000px) {
   .about { display: block; }
-  .hero { grid-template-columns: 1fr; }
-  .hero-art { width: 100%; max-width: 450px; height: 380px; margin: 24px auto 0; }
   .hero-side-note { display: none; }
   .project-grid { grid-template-columns: 1fr; gap: 40px; }
   .project-card { display: block; grid-row: auto; }
   .project-visual { max-width: none; }
   .contact-bottom { flex-wrap: wrap; align-items: start; }
+}
+@media (min-width: 801px) and (max-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+  .hero h1 { font-size: clamp(52px, 6vw, 60px); }
+  .hero-art { min-width: 0; width: 100%; height: 380px; margin: 0; }
+  .hero-art .orbit { width: 300px; }
+  .hero-art .orbit-two { width: 280px; }
+  .hero .desktop-break { display: none; }
 }
 @media (max-width: 800px) {
   .section-wrap, .site-header, .site-footer { width: calc(100% - 48px); margin-inline: auto; }

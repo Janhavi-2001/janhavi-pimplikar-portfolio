@@ -5,3 +5,7 @@
 
 - [x] Rebalance typography for comfortable reading and apply a Frutiger Aero palette.
 - [x] Check the updated presentation on desktop, tablet, and phone.
+
+- [x] Add both ASU academic experience roles and follow the updated résumé.
+- [x] Remove GPA from the page and résumé download.
+- [x] Increase typography size and weight; check desktop and mobile presentation.

@@ -194,6 +194,8 @@
   --aero-green: oklch(0.96 0.045 145);
   --aero-button-top: oklch(0.56 0.125 235);
   --aero-glass: oklch(1 0 0 / 80%);
+  --nav-scrolled: oklch(0.94 0.035 230 / 86%);
+  --nav-shadow: oklch(0.4 0.05 230 / 10%);
 }
 .dark {
   --background: oklch(0.22 0.04 235);
@@ -211,6 +213,8 @@
   --art-light: oklch(0.4 0.065 210);
   --mint: oklch(0.3 0.06 160);
   --mint-ink: oklch(0.85 0.1 160);
+  --nav-scrolled: oklch(0.32 0.035 220 / 86%);
+  --nav-shadow: oklch(0.1 0.03 235 / 30%);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
@@ -223,6 +227,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--electric); outl
 ::selection { background: var(--electric-soft); color: var(--electric); }
 .section-wrap { max-width: 1140px; margin-inline: auto; }
 .site-header { height: 72px; max-width: 1140px; margin: auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.site-header { position: sticky; top: 0; z-index: 15; isolation: isolate; }
+.site-header::before { content: ""; position: absolute; inset-block: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: var(--nav-scrolled); backdrop-filter: blur(18px); box-shadow: 0 4px 22px var(--nav-shadow); opacity: 0; transition: opacity 220ms ease; pointer-events: none; }
+.site-header.is-scrolled::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .site-header::before { transition: none; } }
 .wordmark { font-family: var(--font-display); font-size: 35px; font-weight: 700; letter-spacing: -3px; color: var(--foreground); }
 .wordmark span { color: var(--electric); }
 .main-nav { display: flex; align-items: center; gap: 38px; font-size: 15px; font-weight: 500; }

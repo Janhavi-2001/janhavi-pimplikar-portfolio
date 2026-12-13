@@ -36,6 +36,13 @@ function Portfolio() {
     return () => document.documentElement.classList.remove("dark");
   }, [theme]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 8);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateScroll);
+  }, []);
   const [artworkPaused, setArtworkPaused] = useState(false);
   const [dialog, setDialog] = useState<{ title: string; content: string } | null>(null);
   const [hydrated, setHydrated] = useState(false);
@@ -88,7 +95,7 @@ function Portfolio() {
   const contact = () => { window.location.href = "mailto:jpimplikar26@gmail.com"; };
   return (
     <div className="portfolio" data-hydrated={hydrated ? "true" : "false"}>
-      <header className="site-header">
+      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <a className="wordmark" href="#home" aria-label="Janhavi home">jp<span>.</span></a>
         <nav aria-label="Main navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>
           {[ ["About", "about"], ["Projects", "projects"], ["Skills", "skills"], ["Experience", "experience"] ].map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}

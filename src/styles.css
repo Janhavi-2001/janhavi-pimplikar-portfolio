@@ -440,6 +440,12 @@ h1 { font-size: clamp(52px, 5.8vw, 74px); font-weight: 700; line-height: 1.08; l
 .section-label { gap: 20px; }
 .project-grid { gap: 0 24px; grid-auto-rows: auto; }
 .project-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; min-width: 0; margin-bottom: 48px; }
+@media (min-width: 1001px) {
+  .project-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .project-card { grid-column: span 2; }
+  .project-card:nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2; }
+  .project-card:nth-child(3n + 2):last-child { grid-column: 4 / span 2; }
+}
 .project-card .project-meta { margin-top: 22px; }
 .project-title-row { align-items: start; gap: 12px; margin-block: 10px 14px; }
 .project-title-row button { flex-shrink: 0; margin-top: 7px; }

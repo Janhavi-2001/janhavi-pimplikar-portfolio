@@ -1,9 +1,11 @@
 import mergeArtwork from "../../public/assets/mergeit-resolution.asset.json";
 import foodArtwork from "../../public/assets/foodpricenet-dashboard.asset.json";
 import driverArtwork from "../../public/assets/driver-classification.asset.json";
+import translationArtwork from "../../public/assets/transmanage.asset.json";
+import pipelineArtwork from "../../public/assets/kafka-pipeline.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowDown, ArrowRight, Github, Linkedin, X, Menu, Code2, Braces, Layers, Sparkles, Terminal, GraduationCap, Mail } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowRight, Github, Linkedin, X, Menu, Code2, Braces, Layers, Sparkles, Terminal, GraduationCap, Mail, Languages } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -22,6 +24,8 @@ const projects = [
   { name: "MergeIt", kind: "AI · DEVELOPER TOOL", description: "Helping developers resolve merge conflicts with AI. Co-engineered with a team of four, achieving 84% task completion across 50 evaluated resolutions.", tags: ["Preact", "FastAPI", "LLM APIs", "Prompt Engineering"], theme: "flow", number: "01", detail: "Co-engineered an AI-based merge conflict resolution system in a team of four using Preact, FastAPI, LLM APIs, and prompt engineering. Achieved an 84% task completion rate across 50 evaluated AI resolutions.", metric: "84%", caption: "TASK COMPLETION", image: mergeArtwork.url, imageAlt: "Conceptual MergeIt code editor showing conflicting branches and an AI-resolved merge" },
   { name: "FoodPriceNet", kind: "SEMANTIC WEB · PUBLISHED RESEARCH · IEEE", description: "Connecting the dots behind food inflation. Led a five-member team to model price dynamics across 10+ food categories with a semantic knowledge graph.", tags: ["React.js", "Flask", "Apache Jena Fuseki", "SPARQL"], theme: "commit", number: "02", detail: "Led a five-member team to build a semantic knowledge graph modeling price inflation dynamics across more than 10 food categories. Built with React.js, Flask, Apache Jena Fuseki, and SPARQL. Presented at the Semantic Data Integration Workshop (SDI 2026), with results published in IEEE Xplore.", metric: "10+", caption: "FOOD CATEGORIES", image: foodArtwork.url, imageAlt: "Conceptual FoodPriceNet dashboard showing food-category relationships and price trends" },
   { name: "Driver Attention AI", kind: "COMPUTER VISION · PUBLISHED RESEARCH · SPRINGER", description: "Recognizing distracted driving through deep learning. Collaborated in a team of four to achieve 95% testing accuracy on a custom image dataset.", tags: ["Python", "TensorFlow", "Keras"], theme: "mindful", number: "03", detail: "Inattentive Driver Identification Smart System: collaborated with a team of four to classify distracted driving behaviors in a custom image dataset, achieving 95% testing accuracy using Python, TensorFlow, and Keras. Results published in Lecture Notes in Networks and Systems (LNNS), Springer, Singapore.", metric: "95%", caption: "TESTING ACCURACY", image: driverArtwork.url, imageAlt: "Conceptual driver attention classifier showing a camera image with face detection and behavior labels" },
+  { name: "TransManage", kind: "AI · TRANSLATION MANAGEMENT · PROTOTYPE", description: "A simple AI-assisted translation management prototype. Organizes multilingual content across projects and pages, with review workflows and translator feedback.", tags: ["React.js", "Spring Boot", "REST APIs", "JSON", "PostgreSQL", "Docker", "LLM APIs"], theme: "flow", number: "04", detail: "An AI-assisted translation management system prototype built with React.js and Spring Boot. Its four-tier hierarchy—Project → Page → TranslationKey → Translation—uses foreign keys, JPA mappings, constraints, and validation to preserve data integrity. Translations move from PENDING to IN_REVIEW, then REJECTED or APPROVED. Created/updated timestamps, translator notes, and flexible key types such as TITLE, TEXT, and BUTTON support content organization, quality review, and collaboration across multiple projects. Uses REST APIs, JSON, PostgreSQL, Docker containerization, and LLM APIs.", metric: "4", caption: "CONTENT TIERS", image: translationArtwork.url, imageAlt: "Conceptual TransManage translation editor showing English and Japanese content with review statuses" },
+  { name: "Neo4j–Kafka Pipeline", kind: "DATA STREAMING · CONTAINERIZED DEMO", description: "Streamlining data processing with a Neo4j–Kafka–Kubernetes pipeline. Streams sample Python events through Kafka into Neo4j to persist and visualize relationships.", tags: ["Python", "Kafka", "Neo4j", "Kubernetes", "Docker", "Zookeeper", "Helm"], theme: "mindful", number: "05", detail: "Streamlining Data Processing Using a Neo4j–Kafka–Kubernetes Pipeline: a lightweight demo that streams sample events from a Python producer into Kafka, then persists and visualizes relationships in Neo4j through a connector. Includes a minimal interface, a sanity-test harness, Docker artifacts, and Kubernetes manifests for Kafka, Zookeeper, and Neo4j. The setup uses Minikube for a local cluster and Helm for Neo4j deployment, with connector configuration and service access for running the pipeline locally or in a cluster.", metric: "→", caption: "EVENTS TO RELATIONSHIPS", image: pipelineArtwork.url, imageAlt: "Conceptual pipeline diagram showing Python events flowing through Kafka into a Neo4j graph within Kubernetes" },
 ];
 
 function Portfolio() {
@@ -33,7 +37,7 @@ function Portfolio() {
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const targets = Array.from(document.querySelectorAll<HTMLElement>(
-      ".portfolio .hero-copy > *, .portfolio .hero-art, .portfolio .section-label, .portfolio .about-content h2, .portfolio .about-description, .portfolio .section-heading, .portfolio .sample-note, .portfolio .project-card, .portfolio .skill-item, .portfolio .experience-grid article, .portfolio .education-row, .portfolio .contact-heading, .portfolio .contact-bottom"
+      ".portfolio .hero-copy > *, .portfolio .hero-art, .portfolio .section-label, .portfolio .about-content h2, .portfolio .about-description, .portfolio .language-fact, .portfolio .section-heading, .portfolio .sample-note, .portfolio .project-card, .portfolio .skill-item, .portfolio .experience-grid article, .portfolio .education-row, .portfolio .contact-heading, .portfolio .contact-bottom"
     ));
     let observer: IntersectionObserver | undefined;
     function clearMotion() {
@@ -111,11 +115,15 @@ function Portfolio() {
         <section id="about" className="about section-wrap">
           <div className="section-label"><span>01 / ABOUT ME</span><span className="tiny-star">✳</span></div>
           <div className="about-content"><h2>More than code.<br /><span>A mind that connects dots.</span></h2><div className="about-description"><p>I’m Janhavi Pimplikar, a software engineering graduate from Arizona State University, based in Tempe, Arizona. I turn curiosity into software that makes a difference.</p><p>From customer-facing features at Thryv to AI-powered developer tools and published research, I enjoy connecting clean engineering with real-world problems. I’m ready for my next chapter in software engineering.</p><div className="about-chips"><span><Code2 size={15} /> Builder at heart</span><span><Sparkles size={15} /> Always learning</span></div></div></div>
+          <section className="language-fact" aria-labelledby="language-fact-title">
+            <Languages size={30} aria-hidden="true" />
+            <div><span className="fact-eyebrow">A LITTLE FUN FACT</span><h3 id="language-fact-title">Not all my languages are programming languages.</h3><p>I love languages! I’m JLPT N3 certified in Japanese and currently a beginner in Mandarin.</p><div className="language-badges"><span>Japanese · JLPT N3 certified</span><span>Mandarin · Beginner</span></div></div>
+          </section>
         </section>
         <section id="projects" className="projects section-wrap">
           <div className="section-label">02 / SELECTED WORK</div>
           <div className="section-heading"><h2>Ideas, brought to life<span className="accent-dot">.</span></h2><span>A few things I’ve been exploring <ArrowDown size={15} /></span></div>
-          <p className="sample-note">AI-powered tools, knowledge graphs, and computer vision. Visuals are conceptual illustrations, not project screenshots.</p>
+          <p className="sample-note">AI-powered tools, translation systems, data pipelines, and published research. Visuals are conceptual illustrations, not project screenshots.</p>
           <div className="project-grid">{projects.map(project => <article className="project-card" key={project.name}>
             <button className={`project-visual ${project.theme}`} aria-label={`Explore ${project.name}`} onClick={() => setDialog({ title: project.name, content: project.detail })}>
               <span className="project-open"><ArrowUpRight size={19} /></span>

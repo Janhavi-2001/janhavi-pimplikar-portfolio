@@ -14,3 +14,6 @@
 - [x] Add both ASU academic experience roles and follow the updated résumé.
 - [x] Remove GPA from the page and résumé download.
 - [x] Increase typography size and weight; check desktop and mobile presentation.
+
+- [x] Add TransManage and the Neo4j–Kafka–Kubernetes pipeline cards with relevant artwork.
+- [x] Add the language fun fact and check new content on desktop, tablet, and phone.

@@ -40,3 +40,4 @@ use the editor.
 - Animate decorative hero elements with CSS individual transforms, with a pause control and reduced-motion opt-out; this preserves their positioned layout and avoids motion blocking reading.
 - Keep project illustrations flat, minimal, and project-specific; use a restrained shared palette and label them conceptual so they never imply real screenshots.
 - Use six desktop grid tracks with each project card spanning two; center a final pair while preserving card widths and row alignment.
+- Keep the theme switch session-scoped in portfolio state and apply the root dark class in an effect; shared semantic tokens style both modes without browser storage or hydration mismatches.

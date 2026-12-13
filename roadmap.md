@@ -1,4 +1,5 @@
 # Portfolio
+- [x] Add and check light/dark mode with an accessible navigation switch.
 - [x] Replace abstract glass artwork with project-specific code resolution, food-price graph, and driver-classification visuals.
 - [x] Align section headings, content widths, and card spacing across screen sizes.
 - [x] Replace all three project graphics with coordinated Frutiger Aero illustrations and verify them.

@@ -5,7 +5,8 @@ import translationArtwork from "../../public/assets/translation-minimal.asset.js
 import pipelineArtwork from "../../public/assets/pipeline-minimal.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowDown, ArrowRight, Github, Linkedin, X, Menu, Code2, Braces, Layers, Sparkles, Terminal, GraduationCap, Mail, Languages } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowRight, Github, Linkedin, X, Menu, Code2, Braces, Layers, Sparkles, Terminal, GraduationCap, Mail, Languages, Sun, Moon } from "lucide-react";
+import { nextTheme, type Theme } from "../lib/theme";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -29,6 +30,11 @@ const projects = [
 ];
 
 function Portfolio() {
+  const [theme, setTheme] = useState<Theme>("light");
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    return () => document.documentElement.classList.remove("dark");
+  }, [theme]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [artworkPaused, setArtworkPaused] = useState(false);
   const [dialog, setDialog] = useState<{ title: string; content: string } | null>(null);
@@ -88,7 +94,10 @@ function Portfolio() {
           {[ ["About", "about"], ["Projects", "projects"], ["Skills", "skills"], ["Experience", "experience"] ].map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
           <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Let’s talk <ArrowUpRight size={15} /></a>
         </nav>
-        <button className="menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        <div className="header-controls">
+          <button className="theme-toggle" aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"} title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"} onClick={() => setTheme(nextTheme)}>{theme === "light" ? <Moon size={20} /> : <Sun size={20} />}</button>
+          <button className="menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        </div>
       </header>
       <main>
         <section className="hero section-wrap" id="home">

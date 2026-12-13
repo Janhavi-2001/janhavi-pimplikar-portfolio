@@ -17,3 +17,6 @@
 
 - [x] Add TransManage and the Neo4j–Kafka–Kubernetes pipeline cards with relevant artwork.
 - [x] Add the language fun fact and check new content on desktop, tablet, and phone.
+
+- [x] Move the language fun fact to the end of the page.
+- [x] Replace all five project images with professional, minimal project-specific visuals and verify layouts.

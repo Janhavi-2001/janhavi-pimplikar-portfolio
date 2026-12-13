@@ -38,3 +38,4 @@ use the editor.
 - Keep the opening text and artwork side by side above the mobile breakpoint, with shrinkable grid columns and scaled orbits, so tablet layouts do not stack or overflow.
 
 - Animate decorative hero elements with CSS individual transforms, with a pause control and reduced-motion opt-out; this preserves their positioned layout and avoids motion blocking reading.
+- Keep project illustrations flat, minimal, and project-specific; use a restrained shared palette and label them conceptual so they never imply real screenshots.

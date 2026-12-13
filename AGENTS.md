@@ -43,3 +43,4 @@ use the editor.
 - Keep the theme switch session-scoped in portfolio state and apply the root dark class in an effect; shared semantic tokens style both modes without browser storage or hydration mismatches.
 - Keep navigation sticky in document flow; a passive scroll effect toggles its full-width, theme-token frosted backdrop without changing section alignment.
 - Size the navigation backdrop to the portfolio inline container, not viewport units, and use horizontal overflow clipping without a scroll container so classic scrollbars and decorative motion cannot cause sideways scrolling or break sticky navigation.
+- Clip horizontal overflow on both document roots as well as the portfolio wrapper; this prevents browser-level sideways scrolling while preserving vertical scrolling and sticky navigation.

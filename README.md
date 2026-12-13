@@ -1,7 +1,5 @@
 # Janhavi Pimplikar Portfolio
 
-Build me a portfolio as a recent graduate student in software engineering. I would like the theme to be modern, electric, and minimalistic yet creative
-
 This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://janhavi-pimplikar-portfolio.lovable.app

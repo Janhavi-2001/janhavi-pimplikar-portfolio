@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Janhavi Pimplikar Portfolio
+
+Build me a portfolio as a recent graduate student in software engineering. I would like the theme to be modern, electric, and minimalistic yet creative
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://janhavi-pimplikar-portfolio.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/dd435167-8885-4306-85b6-135da5b93f4f).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS

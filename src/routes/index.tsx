@@ -54,7 +54,7 @@ const projects = [
     kind: "AI · DEVELOPER TOOL",
     description:
       "Helping developers resolve merge conflicts with AI. Co-engineered with a team of four, achieving 84% task completion across 50 evaluated resolutions.",
-    tags: ["Preact", "FastAPI", "LLM APIs", "Prompt Engineering"],
+    tags: ["Preact", "FastAPI", "LLM APIs", "Prompt Engineering", "Docker"],
     theme: "flow",
     number: "01",
     detail:

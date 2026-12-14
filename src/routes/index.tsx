@@ -494,9 +494,9 @@ function Portfolio() {
               </h2>
             </div>
             <div className="education-details">
-              <h3>M.S. Software Engineering</h3>
+              <h3>M.S. in Software Engineering</h3>
               <p>Arizona State University · Jan 2025 – Dec 2026</p>
-              <h3 className="second-degree">Bachelor’s in Computer Engineering</h3>
+              <h3 className="second-degree">B.E. in Computer Engineering</h3>
               <p>University of Pune · Aug 2019 – Jul 2023</p>
             </div>
           </div>

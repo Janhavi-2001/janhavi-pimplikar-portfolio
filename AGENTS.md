@@ -44,3 +44,4 @@ use the editor.
 - Keep navigation sticky in document flow; a passive scroll effect toggles its full-width, theme-token frosted backdrop without changing section alignment.
 - Size the navigation backdrop to the portfolio inline container, not viewport units, and use horizontal overflow clipping without a scroll container so classic scrollbars and decorative motion cannot cause sideways scrolling or break sticky navigation.
 - Clip horizontal overflow on both document roots as well as the portfolio wrapper; this prevents browser-level sideways scrolling while preserving vertical scrolling and sticky navigation.
+- Resolve media pointers through `portfolioAssetUrl` on the published Lovable host so external deployments do not request Lovable asset paths from their own host.

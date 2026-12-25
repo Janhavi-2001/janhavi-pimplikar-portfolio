@@ -3,6 +3,7 @@ import foodArtwork from "../../public/assets/food-minimal.asset.json";
 import driverArtwork from "../../public/assets/driver-minimal.asset.json";
 import translationArtwork from "../../public/assets/translation-minimal.asset.json";
 import pipelineArtwork from "../../public/assets/pipeline-minimal.asset.json";
+import resumeAsset from "../../public/assets/janhavi-resume-updated.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -25,6 +26,7 @@ import {
   Moon,
 } from "lucide-react";
 import { nextTheme, type Theme } from "../lib/theme";
+import { portfolioAssetUrl } from "../lib/assets";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,7 +49,7 @@ export const Route = createFileRoute("/")({
   component: Portfolio,
 });
 
-const resumeUrl = "/__l5e/assets-v1/5bd51350-ec5c-47e2-8232-837a05725c0b/Janhavi_Pimplikar_Resume.pdf";
+const resumeUrl = portfolioAssetUrl(resumeAsset.url);
 const projects = [
   {
     name: "MergeIt: Merge Conflict Resolution System",
@@ -61,7 +63,7 @@ const projects = [
       "Co-engineered an AI-based merge conflict resolution system in a team of four using Preact, FastAPI, LLM APIs, and prompt engineering. Achieved an 84% task completion rate across 50 evaluated AI resolutions.",
     metric: "84%",
     caption: "TASK COMPLETION",
-    image: mergeArtwork.url,
+    image: portfolioAssetUrl(mergeArtwork.url),
     imageAlt: "Minimal diagram of two code branches converging into a resolved merge",
   },
   {
@@ -76,7 +78,7 @@ const projects = [
       "Led a five-member team to build a semantic knowledge graph modeling price inflation dynamics across more than 10 food categories. Built with React.js, Flask, Apache Jena Fuseki, and SPARQL. Presented at the Semantic Data Integration Workshop (SDI 2026), with results published in IEEE Xplore.",
     metric: "10+",
     caption: "FOOD CATEGORIES",
-    image: foodArtwork.url,
+    image: portfolioAssetUrl(foodArtwork.url),
     imageAlt: "Minimal food-category knowledge graph with a price trend line",
   },
   {
@@ -91,7 +93,7 @@ const projects = [
       "Inattentive Driver Identification Smart System: collaborated with a team of four to classify distracted driving behaviors in a custom image dataset, achieving 95% testing accuracy using Python, TensorFlow, and Keras. Results published in Lecture Notes in Networks and Systems (LNNS), Springer, Singapore.",
     metric: "95%",
     caption: "TESTING ACCURACY",
-    image: driverArtwork.url,
+    image: portfolioAssetUrl(driverArtwork.url),
     imageAlt: "Minimal driver illustration with a computer vision attention detection frame",
   },
   {
@@ -106,7 +108,7 @@ const projects = [
       "An AI-assisted translation management system prototype built with React.js and Spring Boot. Its four-tier hierarchy—Project → Page → TranslationKey → Translation—uses foreign keys, JPA mappings, constraints, and validation to preserve data integrity. Translations move from PENDING to IN_REVIEW, then REJECTED or APPROVED. Created/updated timestamps, translator notes, and flexible key types such as TITLE, TEXT, and BUTTON support content organization, quality review, and collaboration across multiple projects. Uses REST APIs, JSON, PostgreSQL, Docker containerization, and LLM APIs.",
     metric: "4",
     caption: "CONTENT TIERS",
-    image: translationArtwork.url,
+    image: portfolioAssetUrl(translationArtwork.url),
     imageAlt: "Minimal document translation diagram with a review and approval workflow",
   },
   {
@@ -121,7 +123,7 @@ const projects = [
       "Streamlining Data Processing Using a Neo4j–Kafka–Kubernetes Pipeline: a lightweight demo that streams sample events from a Python producer into Kafka, then persists and visualizes relationships in Neo4j through a connector. Includes a minimal interface, a sanity-test harness, Docker artifacts, and Kubernetes manifests for Kafka, Zookeeper, and Neo4j. The setup uses Minikube for a local cluster and Helm for Neo4j deployment, with connector configuration and service access for running the pipeline locally or in a cluster.",
     metric: "→",
     caption: "EVENTS TO RELATIONSHIPS",
-    image: pipelineArtwork.url,
+    image: portfolioAssetUrl(pipelineArtwork.url),
     imageAlt: "Minimal event stream moving through a message queue into a connected graph",
   },
 ];
@@ -288,7 +290,7 @@ function Portfolio() {
               <a href="#projects" className="button-primary">
                 Explore my work <ArrowUpRight size={18} />
               </a>
-              <a className="button-text" href={resumeUrl} download="Janhavi_Resume.pdf">
+              <a className="button-text" href={resumeUrl} target="_blank" rel="noopener noreferrer">
                 View résumé <ArrowUpRight size={17} />
               </a>
             </div>

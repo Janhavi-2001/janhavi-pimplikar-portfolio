@@ -21,3 +21,5 @@
 
 - [x] Move the language fun fact to the end of the page.
 - [x] Replace all five project images with professional, minimal project-specific visuals and verify layouts.
+
+- [x] Make project images and résumé addresses portable to Vercel and verify their public availability.

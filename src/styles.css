@@ -361,7 +361,6 @@ h1 > span { color: var(--electric); }
   .reveal-pending { opacity: 0; transform: translateY(24px); }
   .reveal-visible { animation: portfolio-reveal 650ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
   .reveal-pending:focus-within { opacity: 1; transform: none; }
-  .hero-art.reveal-visible { animation-name: portfolio-fade; animation-duration: 950ms; }
   .dialog-backdrop { animation: portfolio-fade 180ms ease-out both; }
   .detail-dialog { animation: portfolio-reveal 300ms cubic-bezier(.22, 1, .36, 1) both; }
   .button-primary svg, .project-open svg, .contact-arrow svg { transition: transform 250ms ease; }

@@ -162,7 +162,7 @@ function Portfolio() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        ".portfolio .hero-copy > *, .portfolio .hero-art, .portfolio .section-label, .portfolio .about-content h2, .portfolio .about-description, .portfolio .language-fact, .portfolio .section-heading, .portfolio .sample-note, .portfolio .project-card, .portfolio .skill-item, .portfolio .experience-grid article, .portfolio .education-row, .portfolio .contact-heading, .portfolio .contact-bottom",
+        ".portfolio .section-label, .portfolio .about-content h2, .portfolio .about-description, .portfolio .language-fact, .portfolio .section-heading, .portfolio .sample-note, .portfolio .project-card, .portfolio .skill-item, .portfolio .experience-grid article, .portfolio .education-row, .portfolio .contact-heading, .portfolio .contact-bottom",
       ),
     );
     let observer: IntersectionObserver | undefined;

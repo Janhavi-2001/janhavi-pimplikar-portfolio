@@ -80,7 +80,7 @@ const projects = [
     imageAlt: "Minimal food-category knowledge graph with a price trend line",
   },
   {
-    name: "Driver Attention AI",
+    name: "Inattentive Driver Identification Smart System",
     kind: "COMPUTER VISION · PUBLISHED RESEARCH · SPRINGER",
     description:
       "Recognizing distracted driving through deep learning. Collaborated in a team of four to achieve 95% testing accuracy on a custom image dataset.",

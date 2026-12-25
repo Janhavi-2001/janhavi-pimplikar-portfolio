@@ -549,7 +549,7 @@ h1 { font-size: clamp(52px, 5.8vw, 74px); font-weight: 700; line-height: 1.08; l
 .portfolio-intro {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
   background: var(--background); color: var(--foreground); pointer-events: none;
-  animation: intro-dismiss 1300ms ease-in-out both;
+  animation: intro-dismiss 2200ms ease-in-out both;
 }
 .intro-content { width: min(520px, calc(100% - 48px)); text-align: center; }
 .intro-eyebrow { color: var(--electric); font-size: 13px; font-weight: 700; letter-spacing: .18em; }
@@ -560,7 +560,7 @@ h1 { font-size: clamp(52px, 5.8vw, 74px); font-weight: 700; line-height: 1.08; l
 .intro-caption { color: var(--muted-foreground); font-size: 15px; }
 @keyframes intro-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes intro-dismiss {
-  0%, 65% { opacity: 1; visibility: visible; }
+  0%, 80% { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {

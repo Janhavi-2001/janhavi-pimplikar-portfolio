@@ -132,7 +132,7 @@ function Portfolio() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const dismiss = () => setIntroVisible(false);
     if (preference.matches) dismiss();
-    const timer = window.setTimeout(dismiss, 1400);
+    const timer = window.setTimeout(dismiss, 2300);
     preference.addEventListener("change", dismiss);
     return () => {
       window.clearTimeout(timer);

@@ -65,7 +65,7 @@ const projects = [
     imageAlt: "Minimal diagram of two code branches converging into a resolved merge",
   },
   {
-    name: "FoodPriceNet",
+    name: "FoodPriceNet - Ontological Modeling of Food Price Dynamics",
     kind: "SEMANTIC WEB · PUBLISHED RESEARCH · IEEE",
     description:
       "Connecting the dots behind food inflation. Led a five-member team to model price dynamics across 10+ food categories with a semantic knowledge graph.",

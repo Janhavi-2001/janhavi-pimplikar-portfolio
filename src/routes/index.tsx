@@ -127,6 +127,18 @@ const projects = [
 ];
 
 function Portfolio() {
+  const [introVisible, setIntroVisible] = useState(true);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const dismiss = () => setIntroVisible(false);
+    if (preference.matches) dismiss();
+    const timer = window.setTimeout(dismiss, 1400);
+    preference.addEventListener("change", dismiss);
+    return () => {
+      window.clearTimeout(timer);
+      preference.removeEventListener("change", dismiss);
+    };
+  }, []);
   const [theme, setTheme] = useState<Theme>("light");
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -203,6 +215,16 @@ function Portfolio() {
   };
   return (
     <div className="portfolio" data-hydrated={hydrated ? "true" : "false"}>
+      {introVisible && (
+        <div className="portfolio-intro" aria-hidden="true" data-testid="portfolio-intro">
+          <div className="intro-content">
+            <span className="intro-eyebrow">SOFTWARE ENGINEER</span>
+            <p className="intro-name">Janhavi Pimplikar<span>.</span></p>
+            <div className="intro-track"><span /></div>
+            <span className="intro-caption">A little curiosity. A lot of code.</span>
+          </div>
+        </div>
+      )}
       <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <a className="wordmark" href="#home" aria-label="Janhavi home">
           jp<span>.</span>

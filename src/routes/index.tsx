@@ -50,7 +50,7 @@ export const Route = createFileRoute("/")({
 const resumeUrl = "/__l5e/assets-v1/5bd51350-ec5c-47e2-8232-837a05725c0b/Janhavi_Pimplikar_Resume.pdf";
 const projects = [
   {
-    name: "MergeIt",
+    name: "MergeIt: Merge Conflict Resolution System",
     kind: "AI · DEVELOPER TOOL",
     description:
       "Helping developers resolve merge conflicts with AI. Co-engineered with a team of four, achieving 84% task completion across 50 evaluated resolutions.",
@@ -65,7 +65,7 @@ const projects = [
     imageAlt: "Minimal diagram of two code branches converging into a resolved merge",
   },
   {
-    name: "FoodPriceNet - Ontological Modeling of Food Price Dynamics",
+    name: "FoodPriceNet: Ontological Modeling of Food Price Dynamics",
     kind: "SEMANTIC WEB · PUBLISHED RESEARCH · IEEE",
     description:
       "Connecting the dots behind food inflation. Led a five-member team to model price dynamics across 10+ food categories with a semantic knowledge graph.",

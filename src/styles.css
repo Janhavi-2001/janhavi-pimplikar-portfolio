@@ -690,12 +690,12 @@ h1 { font-size: clamp(52px, 5.8vw, 74px); font-weight: 700; line-height: 1.08; l
   margin: 0;
 }
 .experience-logo {
-  flex: 0 0 84px;
+  flex: 0 0 68px;
   display: grid;
   place-items: center;
-  width: 84px;
-  height: 62px;
-  padding: 8px;
+  width: 68px;
+  height: 50px;
+  padding: 6px;
   box-sizing: border-box;
   background: var(--project-paper);
   border: 1px solid var(--border);
@@ -709,5 +709,5 @@ h1 { font-size: clamp(52px, 5.8vw, 74px); font-weight: 700; line-height: 1.08; l
 }
 @media (max-width: 600px) {
   .experience-company { gap: 12px; }
-  .experience-logo { flex-basis: 70px; width: 70px; height: 56px; padding: 7px; }
+  .experience-logo { flex-basis: 58px; width: 58px; height: 44px; padding: 5px; }
 }

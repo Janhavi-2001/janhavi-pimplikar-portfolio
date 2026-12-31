@@ -462,47 +462,73 @@ function Portfolio() {
             <h2>
               Building. Teaching. Growing<span className="accent-dot">.</span>
             </h2>
+            <span className="experience-order">Most recent first</span>
           </div>
-          <div className="experience-grid">
-            <article>
-              <span className="experience-date">MAY 2026 — AUG 2026 · TEMPE, AZ</span>
-              <h3>Thryv Inc.</h3>
-              <span className="experience-role">Technology Intern</span>
-              <p>
-                Migrated GraphQL integrations to reusable Vue.js composables across 15+ files. Expanded Nylas-powered
-                messaging, shipped enhancements across 8+ application areas, and supported email disconnection across 5+
-                providers.
-              </p>
+          <div className="experience-grid experience-timeline">
+            <article className="experience-item academic-experience">
+              <span className="experience-date">OCT 2026 — DEC 2026<span className="experience-meta">3 months</span></span>
+              <span className="experience-rail" aria-hidden="true" />
+              <div className="experience-content">
+                <h3>Arizona State University</h3>
+                <span className="experience-role">SCAI Instructional Assistant</span>
+                <p>
+                  Evaluated technical assignments for a cohort of 50+ students, assessing implementations across software
+                  development workflows, code quality, design strategies, and refactoring against established assessment
+                  criteria.
+                </p>
+              </div>
             </article>
-            <article>
-              <span className="experience-date">NOV 2023 — AUG 2024 · PUNE, INDIA</span>
-              <h3>Fair Share IT Services Pvt. Ltd.</h3>
-              <span className="experience-role">Software Development Intern</span>
-              <p>
-                Built a holiday management portal with Laravel and MySQL, developed 4+ responsive interfaces with
-                Bootstrap, and contributed to a 28% increase in organic search visibility through technical
-                improvements.
-              </p>
-            </article>
-            <article className="academic-experience">
-              <span className="experience-date">MAR 2026 — MAY 2026</span>
-              <h3>Arizona State University</h3>
-              <span className="experience-role">Instructional Assistant &amp; Course Grader</span>
-              <p>
-                <strong>CSE 566</strong>
-                <br />
-                Software Project, Process, and Quality Management
-              </p>
-            </article>
-            <article className="academic-experience">
+            <article className="experience-item academic-experience">
               <span className="experience-date">AUG 2026 — DEC 2026</span>
-              <h3>Arizona State University</h3>
-              <span className="experience-role">Course Grader</span>
-              <p>
-                <strong>SER 315</strong> · Software Enterprise I: Tools &amp; Process
-                <br />
-                <strong>SER 531</strong> · Semantic Web Engineering
-              </p>
+              <span className="experience-rail" aria-hidden="true" />
+              <div className="experience-content">
+                <h3>Arizona State University</h3>
+                <span className="experience-role">Course Grader</span>
+                <p>
+                  <strong>SER 315</strong> · Software Enterprise I: Tools &amp; Process
+                  <br />
+                  <strong>SER 531</strong> · Semantic Web Engineering
+                </p>
+              </div>
+            </article>
+            <article className="experience-item">
+              <span className="experience-date">MAY 2026 — AUG 2026<span className="experience-meta">Tempe, AZ</span></span>
+              <span className="experience-rail" aria-hidden="true" />
+              <div className="experience-content">
+                <h3>Thryv Inc.</h3>
+                <span className="experience-role">Technology Intern</span>
+                <p>
+                  Migrated GraphQL integrations to reusable Vue.js composables across 15+ files. Expanded Nylas-powered
+                  messaging, shipped enhancements across 8+ application areas, and supported email disconnection across 5+
+                  providers.
+                </p>
+              </div>
+            </article>
+            <article className="experience-item academic-experience">
+              <span className="experience-date">MAR 2026 — MAY 2026</span>
+              <span className="experience-rail" aria-hidden="true" />
+              <div className="experience-content">
+                <h3>Arizona State University</h3>
+                <span className="experience-role">Instructional Assistant &amp; Course Grader</span>
+                <p>
+                  <strong>CSE 566</strong>
+                  <br />
+                  Software Project, Process, and Quality Management
+                </p>
+              </div>
+            </article>
+            <article className="experience-item">
+              <span className="experience-date">NOV 2023 — AUG 2024<span className="experience-meta">Pune, India</span></span>
+              <span className="experience-rail" aria-hidden="true" />
+              <div className="experience-content">
+                <h3>Fair Share IT Services Pvt. Ltd.</h3>
+                <span className="experience-role">Software Development Intern</span>
+                <p>
+                  Built a holiday management portal with Laravel and MySQL, developed 4+ responsive interfaces with
+                  Bootstrap, and contributed to a 28% increase in organic search visibility through technical
+                  improvements.
+                </p>
+              </div>
             </article>
           </div>
         </section>

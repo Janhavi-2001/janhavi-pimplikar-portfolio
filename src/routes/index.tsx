@@ -3,6 +3,9 @@ import foodArtwork from "../../public/assets/food-minimal.asset.json";
 import driverArtwork from "../../public/assets/driver-minimal.asset.json";
 import translationArtwork from "../../public/assets/translation-minimal.asset.json";
 import pipelineArtwork from "../../public/assets/pipeline-minimal.asset.json";
+import asuLogo from "../../public/assets/asu-logo.asset.json";
+import thryvLogo from "../../public/assets/thryv-logo.asset.json";
+import fairShareLogo from "../../public/assets/fairshare-logo.asset.json";
 import resumeAsset from "../../public/assets/janhavi-resume-updated.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -50,6 +53,9 @@ export const Route = createFileRoute("/")({
 });
 
 const resumeUrl = portfolioAssetUrl(resumeAsset.url);
+const asuLogoUrl = portfolioAssetUrl(asuLogo.url);
+const thryvLogoUrl = portfolioAssetUrl(thryvLogo.url);
+const fairShareLogoUrl = portfolioAssetUrl(fairShareLogo.url);
 const projects = [
   {
     name: "MergeIt: Merge Conflict Resolution System",
@@ -473,7 +479,12 @@ function Portfolio() {
               <span className="experience-date">OCT 2026 — DEC 2026</span>
               <span className="experience-rail" aria-hidden="true" />
               <div className="experience-content">
-                <h3>Arizona State University</h3>
+                <div className="experience-company">
+                  <span className="experience-logo">
+                    <img src={asuLogoUrl} alt="" loading="lazy" decoding="async" width={303} height={234} />
+                  </span>
+                  <h3>Arizona State University</h3>
+                </div>
                 <span className="experience-role">SCAI Instructional Assistant</span>
                 <p>
                   Evaluated technical assignments for 50+ students, assessing software development workflows, code
@@ -485,7 +496,12 @@ function Portfolio() {
               <span className="experience-date">AUG 2026 — DEC 2026</span>
               <span className="experience-rail" aria-hidden="true" />
               <div className="experience-content">
-                <h3>Arizona State University</h3>
+                <div className="experience-company">
+                  <span className="experience-logo">
+                    <img src={asuLogoUrl} alt="" loading="lazy" decoding="async" width={303} height={234} />
+                  </span>
+                  <h3>Arizona State University</h3>
+                </div>
                 <span className="experience-role">Course Grader</span>
                 <p>
                   <strong>SER 315</strong> · Software Enterprise I: Tools &amp; Process
@@ -500,7 +516,12 @@ function Portfolio() {
               </span>
               <span className="experience-rail" aria-hidden="true" />
               <div className="experience-content">
-                <h3>Thryv Inc.</h3>
+                <div className="experience-company">
+                  <span className="experience-logo">
+                    <img src={thryvLogoUrl} alt="" loading="lazy" decoding="async" width={1577} height={631} />
+                  </span>
+                  <h3>Thryv Inc.</h3>
+                </div>
                 <span className="experience-role">Technology Intern</span>
                 <p>
                   Migrated GraphQL integrations to reusable Vue.js composables across 15+ files. Expanded Nylas-powered
@@ -513,7 +534,12 @@ function Portfolio() {
               <span className="experience-date">MAR 2026 — MAY 2026</span>
               <span className="experience-rail" aria-hidden="true" />
               <div className="experience-content">
-                <h3>Arizona State University</h3>
+                <div className="experience-company">
+                  <span className="experience-logo">
+                    <img src={asuLogoUrl} alt="" loading="lazy" decoding="async" width={303} height={234} />
+                  </span>
+                  <h3>Arizona State University</h3>
+                </div>
                 <span className="experience-role">Instructional Assistant &amp; Course Grader</span>
                 <p>
                   <strong>CSE 566</strong>
@@ -528,7 +554,12 @@ function Portfolio() {
               </span>
               <span className="experience-rail" aria-hidden="true" />
               <div className="experience-content">
-                <h3>Fair Share IT Services Pvt. Ltd.</h3>
+                <div className="experience-company">
+                  <span className="experience-logo">
+                    <img src={fairShareLogoUrl} alt="" loading="lazy" decoding="async" width={600} height={106} />
+                  </span>
+                  <h3>Fair Share IT Services Pvt. Ltd.</h3>
+                </div>
                 <span className="experience-role">Software Development Intern</span>
                 <p>
                   Built a holiday management portal with Laravel and MySQL, developed 4+ responsive interfaces with

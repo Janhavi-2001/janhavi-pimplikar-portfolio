@@ -485,7 +485,7 @@ function Portfolio() {
                   </span>
                   <h3>Arizona State University</h3>
                 </div>
-                <span className="experience-role">SCAI Instructional Assistant</span>
+                <span className="experience-role">Instructional Assistant</span>
                 <p>
                   Evaluated technical assignments for 50+ students, assessing software development workflows, code
                   quality, design strategies, and code refactoring.

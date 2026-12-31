@@ -543,8 +543,7 @@ function Portfolio() {
                 </div>
                 <span className="experience-role">Instructional Assistant &amp; Course Grader</span>
                 <p>
-                  <strong>CSE 566: </strong>
-                  Software Project, Process, and Quality Management
+                  <strong>CSE 566</strong> · Software Project, Process, and Quality Management
                 </p>
               </div>
             </article>

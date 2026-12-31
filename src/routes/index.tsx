@@ -487,9 +487,9 @@ function Portfolio() {
                 </div>
                 <span className="experience-role">Instructional Assistant</span>
                 <p>
-                  <strong>SER 316</strong> · Software Enterprise I: Construction &amp; Transition Evaluated technical
-                  assignments for 50+ students, assessing software development workflows, code quality, design
-                  strategies, and code refactoring.
+                  <strong>SER 316</strong> · Software Enterprise I: Construction &amp; Transition
+                  <br></br>Evaluated technical assignments for 50+ students, assessing software development workflows,
+                  code quality, design strategies, and code refactoring.
                 </p>
               </div>
             </article>

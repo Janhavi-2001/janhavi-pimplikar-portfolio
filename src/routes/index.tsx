@@ -221,8 +221,12 @@ function Portfolio() {
         <div className="portfolio-intro" aria-hidden="true" data-testid="portfolio-intro">
           <div className="intro-content">
             <span className="intro-eyebrow">SOFTWARE ENGINEER</span>
-            <p className="intro-name">Janhavi Pimplikar<span>.</span></p>
-            <div className="intro-track"><span /></div>
+            <p className="intro-name">
+              Janhavi Pimplikar<span>.</span>
+            </p>
+            <div className="intro-track">
+              <span />
+            </div>
             <span className="intro-caption">A little curiosity. A lot of code.</span>
           </div>
         </div>
@@ -473,7 +477,7 @@ function Portfolio() {
                 <span className="experience-role">SCAI Instructional Assistant</span>
                 <p>
                   Evaluated technical assignments for 50+ students, assessing software development workflows, code
-                  quality, design strategies, and refactoring.
+                  quality, design strategies, and code refactoring.
                 </p>
               </div>
             </article>
@@ -491,15 +495,17 @@ function Portfolio() {
               </div>
             </article>
             <article className="experience-item">
-              <span className="experience-date">MAY 2026 — AUG 2026<span className="experience-meta">Tempe, AZ</span></span>
+              <span className="experience-date">
+                MAY 2026 — AUG 2026<span className="experience-meta">Tempe, AZ</span>
+              </span>
               <span className="experience-rail" aria-hidden="true" />
               <div className="experience-content">
                 <h3>Thryv Inc.</h3>
                 <span className="experience-role">Technology Intern</span>
                 <p>
                   Migrated GraphQL integrations to reusable Vue.js composables across 15+ files. Expanded Nylas-powered
-                  messaging, shipped enhancements across 8+ application areas, and supported email disconnection across 5+
-                  providers.
+                  messaging, shipped enhancements across 8+ application areas, and supported email disconnection across
+                  5+ providers.
                 </p>
               </div>
             </article>
@@ -517,7 +523,9 @@ function Portfolio() {
               </div>
             </article>
             <article className="experience-item">
-              <span className="experience-date">NOV 2023 — AUG 2024<span className="experience-meta">Pune, India</span></span>
+              <span className="experience-date">
+                NOV 2023 — AUG 2024<span className="experience-meta">Pune, India</span>
+              </span>
               <span className="experience-rail" aria-hidden="true" />
               <div className="experience-content">
                 <h3>Fair Share IT Services Pvt. Ltd.</h3>

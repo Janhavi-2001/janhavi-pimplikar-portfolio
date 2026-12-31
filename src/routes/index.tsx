@@ -466,15 +466,14 @@ function Portfolio() {
           </div>
           <div className="experience-grid experience-timeline">
             <article className="experience-item academic-experience">
-              <span className="experience-date">OCT 2026 — DEC 2026<span className="experience-meta">3 months</span></span>
+              <span className="experience-date">OCT 2026 — DEC 2026</span>
               <span className="experience-rail" aria-hidden="true" />
               <div className="experience-content">
                 <h3>Arizona State University</h3>
                 <span className="experience-role">SCAI Instructional Assistant</span>
                 <p>
-                  Evaluated technical assignments for a cohort of 50+ students, assessing implementations across software
-                  development workflows, code quality, design strategies, and refactoring against established assessment
-                  criteria.
+                  Evaluated technical assignments for 50+ students, assessing software development workflows, code
+                  quality, design strategies, and refactoring.
                 </p>
               </div>
             </article>
